@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-anima-edit-reference-latent"
+description = "Anima Edit ReferenceLatent compatibility patch for ComfyUI. Lets built-in ReferenceLatent workflows drive single or multiple Anima Edit reference latents."
+version = "0.1.0"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/wochenlong/ComfyUI-Anima-Edit-ReferenceLatent"
+
+[tool.comfy]
+PublisherId = "wochenlong"
+DisplayName = "Anima Edit ReferenceLatent Patch"
+Icon = ""
