@@ -1,6 +1,7 @@
-# ComfyUI Anima Edit ReferenceLatent
+# ComfyUI Anima Edit LoRA
 
-Compatibility node for Anima Edit LoRAs in ComfyUI.
+Compatibility node that lets Anima Edit LoRAs work with ComfyUI's built-in
+`ReferenceLatent` workflow.
 
 ComfyUI's built-in `ReferenceLatent` workflow passes one or more reference
 latents through the standard `reference_latents` condition. Anima Edit LoRAs
@@ -10,16 +11,18 @@ expect those references to be concatenated onto the DiT latent time axis:
 target latent + ref1 latent [+ ref2 latent ...] -> predict target
 ```
 
-This node adds that model patch without replacing your LoRA loader.
+This node adds that model patch without replacing your LoRA loader. Load the
+Anima Edit LoRA with a compatible LoRA/adapter loader first, then apply this
+patch before sampling.
 
 ## Node
 
-- Internal key: `WochenlongAnimaEditReferenceLatentPatch`
-- Display name: `Anima Edit ReferenceLatent Patch`
+- Internal key: `AnimaEditLora`
+- Display name: `Anima Edit LoRA`
 - Category: `anima/edit/reference`
 
-The `Wochenlong` prefix is intentional so this node does not collide with
-other Anima, Edit, or ReferenceLatent custom nodes.
+The internal key and display name intentionally match the user-facing goal:
+making Anima Edit LoRAs usable with ComfyUI ReferenceLatent workflows.
 
 ## Usage
 
@@ -27,7 +30,7 @@ other Anima, Edit, or ReferenceLatent custom nodes.
 2. Restart ComfyUI.
 3. Load an Anima model with the normal ComfyUI loaders.
 4. Apply your trained Anima Edit LoRA with a compatible loader.
-5. Add `Anima Edit ReferenceLatent Patch`.
+5. Add `Anima Edit LoRA`.
 6. Use ComfyUI's built-in `ReferenceLatent` node to attach one or more
    reference latents to the sampler workflow.
 7. Send the patched model to `KSampler`.
@@ -41,7 +44,7 @@ normal CFG batching.
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/wochenlong/ComfyUI-Anima-Edit-ReferenceLatent.git
+git clone https://github.com/wochenlong/ComfyUI-Anima-Edit-LoRA.git
 ```
 
 ## Test

@@ -1,4 +1,4 @@
-"""Anima Edit ReferenceLatent compatibility node for ComfyUI.
+"""Anima Edit LoRA ReferenceLatent compatibility node for ComfyUI.
 
 ComfyUI's built-in ReferenceLatent workflow sends a list of raw VAE-space
 latents to the model through ``reference_latents``. Anima Edit LoRAs were
@@ -29,7 +29,7 @@ def _ensure_time_axis(latent: torch.Tensor) -> torch.Tensor:
     if latent.ndim == 5:
         return latent
     raise ValueError(
-        "AnimaEditReferenceLatentPatch expected reference latent shape "
+        "AnimaEditLoraReferencePatch expected reference latent shape "
         "[B, C, H, W] or [B, C, T, H, W], got "
         f"{tuple(latent.shape)}"
     )
@@ -44,7 +44,7 @@ def _match_batch(latent: torch.Tensor, batch_size: int) -> torch.Tensor:
     if batch_size % ref_batch == 0:
         return latent.repeat(batch_size // ref_batch, 1, 1, 1, 1)
     raise ValueError(
-        "AnimaEditReferenceLatentPatch cannot broadcast reference latent batch "
+        "AnimaEditLoraReferencePatch cannot broadcast reference latent batch "
         f"{ref_batch} to sampler batch {batch_size}"
     )
 
@@ -63,7 +63,7 @@ def _append_reference_latents(model_input: torch.Tensor, references) -> torch.Te
 
         if ref.shape[1] != out.shape[1] or ref.shape[-2:] != out.shape[-2:]:
             raise ValueError(
-                "AnimaEditReferenceLatentPatch requires reference latents to "
+                "AnimaEditLoraReferencePatch requires reference latents to "
                 "match the target latent channel and spatial size. "
                 f"target={tuple(out.shape)}, reference={tuple(ref.shape)}"
             )
@@ -79,7 +79,7 @@ def _call_model_apply(model_apply, model_kwargs):
     return model_apply(x, timestep, **cond, **kwargs)
 
 
-class WochenlongAnimaEditReferenceLatentPatch:
+class AnimaEditLora:
     @classmethod
     def INPUT_TYPES(cls):
         return {"required": {"model": ("MODEL",)}}
@@ -140,9 +140,9 @@ class WochenlongAnimaEditReferenceLatentPatch:
 
 
 NODE_CLASS_MAPPINGS = {
-    "WochenlongAnimaEditReferenceLatentPatch": WochenlongAnimaEditReferenceLatentPatch,
+    "AnimaEditLora": AnimaEditLora,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "WochenlongAnimaEditReferenceLatentPatch": "Anima Edit ReferenceLatent Patch",
+    "AnimaEditLora": "Anima Edit LoRA",
 }

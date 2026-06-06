@@ -6,9 +6,9 @@ license = { file = "LICENSE" }
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/wochenlong/ComfyUI-Anima-Edit-ReferenceLatent"
+Repository = "https://github.com/wochenlong/ComfyUI-Anima-Edit-LoRA"
 
 [tool.comfy]
 PublisherId = "wochenlong"
-DisplayName = "Anima Edit ReferenceLatent Patch"
+DisplayName = "Anima Edit LoRA"
 Icon = ""

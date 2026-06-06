@@ -74,12 +74,10 @@ class DummyModelApply:
 def test_node_mapping_uses_namespaced_key():
     nodes = _load_nodes_module()
 
-    assert list(nodes.NODE_CLASS_MAPPINGS) == [
-        "WochenlongAnimaEditReferenceLatentPatch"
-    ]
+    assert list(nodes.NODE_CLASS_MAPPINGS) == ["AnimaEditLora"]
     assert (
-        nodes.NODE_DISPLAY_NAME_MAPPINGS["WochenlongAnimaEditReferenceLatentPatch"]
-        == "Anima Edit ReferenceLatent Patch"
+        nodes.NODE_DISPLAY_NAME_MAPPINGS["AnimaEditLora"]
+        == "Anima Edit LoRA"
     )
 
 
@@ -87,7 +85,7 @@ def test_extra_conds_converts_reference_latents_to_ref_latents_cond_list():
     nodes = _load_nodes_module()
     patcher = DummyPatcher()
 
-    (patched,) = nodes.WochenlongAnimaEditReferenceLatentPatch().patch(patcher)
+    (patched,) = nodes.AnimaEditLora().patch(patcher)
 
     ref_a = torch.ones(1, 4, 8, 8)
     ref_b = torch.ones(1, 4, 1, 8, 8) * 2
@@ -102,7 +100,7 @@ def test_extra_conds_converts_reference_latents_to_ref_latents_cond_list():
 def test_wrapper_appends_multi_reference_latents_on_time_axis_and_crops_output():
     nodes = _load_nodes_module()
     patcher = DummyPatcher()
-    (patched,) = nodes.WochenlongAnimaEditReferenceLatentPatch().patch(patcher)
+    (patched,) = nodes.AnimaEditLora().patch(patcher)
 
     x = torch.zeros(2, 4, 1, 8, 8)
     ref_a = torch.ones(1, 4, 8, 8)
